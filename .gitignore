@@ -1,6 +1,10 @@
 # 根目录运行时配置
 .env
 
+# 本地账号/API Key（不要提交）
+/CREDENTIALS.md
+/local-credentials/
+
 # 后端构建产物与运行时数据
 /backend/bin/
 /backend/tmp/

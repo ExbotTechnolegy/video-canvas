@@ -10,7 +10,9 @@
   - `POST /v1/files`：上传参考素材（multipart，字段 `file`），换临时 URL
   - `POST /api/v1/video/generation`：提交异步任务
   - `GET /api/v1/task/{task_id}`：轮询任务，成功后成片地址在 `data.urls[0]`
-- 适用上游模型：`volc05/seedance-2-5-tj`、`volc05/seedance-2-0-tj`、`happywan-tj`、`happywan-prime-tj`（在 video-canvas 模型配置里按上游 ID 填写）
+- 适用上游模型：`volc05/seedance-2-5-tj`、`volc05/seedance-2-0-tj`、`volc05/seedance-2-0-fast-tj`、
+  `volc05/seedance-2-0-mini-tj`、`happywan-tj`、`happywan-prime-tj`、`kling-4.5-preview-tj`
+  （在 video-canvas 模型配置里按上游 ID 填写；可灵走 EXAI 的 `default` 分组 Key）
 
 支持的输入（以模型的能力配置为准）：
 
@@ -32,3 +34,17 @@
 
 安装方式：后台「AI 配置 → 插件 → 上传插件」上传 `exai-video.js`，然后在渠道里填地址和 Key，
 新建视频模型时选 `EXAI · 视频（Seedance / HappyWan）` 1.0.0 并配置能力与定价。
+
+## EXAI Gemini 生图（`exai-gemini-image.js`）
+
+对接 EXAI 的 Gemini 原生生图接口（`POST /v1beta/models/{model}:generateContent`），只做文生图。
+
+- 渠道：`base_url` 填 `https://ai.exrobottech.com`，API Key 填 EXAI 控制台「Gemini-生图」(`gemini-image`) 分组 Key
+- 鉴权：请求头 `x-goog-api-key`，由宿主注入
+- 请求：`contents[].parts[].text` 传提示词；`generationConfig.responseModalities = ["IMAGE"]`，
+  `candidateCount = 1`，`imageConfig.imageSize` 由模型的 `size` 参数传入（默认 `1K`）
+- 响应：带 `X-Temporary-Image-URL: 1` 请求头，读取 `candidates[].content.parts[].temporary_url`
+  （1 小时有效）作为图片产物，由宿主下载并转存到本地素材库；插件不直接接收内联 base64
+- 适用上游模型：`gemini-3.1-flash-image`、`gemini-3-pro-image`、`gemini-nano-banana-2.1`、`gemini-nano-banana-3`
+
+安装方式：上传 `exai-gemini-image.js`，在模型里选 `EXAI · Gemini 生图` 1.0.0，把渠道指向 Gemini-生图分组即可。

@@ -5,7 +5,7 @@ import type { AgentMode } from "@/api/agent/type";
 /**
  * 助手的名字：画布、短剧、后台是同一个助手，按所在位置拿到不同的工具。
  * 和后端提示词（backend/internal/agent/prompts 的 system.md、admin.md）里的自称一致。
- * 界面上显示请用 t("common:brand.agent")（英文是 Kule Agent）；这个常量只留给还没迁移的旧引用。
+ * 界面上显示请用 t("common:brand.agent")（英文是 Magic.AI Agent）；这个常量只留给还没迁移的旧引用。
  */
 // i18n-ignore: 后端提示词里的自称，界面显示走 common:brand.agent
 export const ASSISTANT_NAME = "小镜";

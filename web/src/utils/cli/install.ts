@@ -43,7 +43,7 @@ export function cliInstallCommands(apiBase: string): CLIInstallCommands {
  */
 export function buildCLIAgentPrompt(apiBase: string): string {
   const cmds = cliInstallCommands(apiBase);
-  return `请帮我安装连镜（video-canvas）CLI 与配套 Skill，根据当前系统执行对应命令（需要 Node.js 22.18 及以上）：
+  return `请帮我安装Magic.AI（video-canvas）CLI 与配套 Skill，根据当前系统执行对应命令（需要 Node.js 22.18 及以上）：
 
 macOS / Linux: ${cmds.unix}
 Windows PowerShell: ${cmds.powershell}

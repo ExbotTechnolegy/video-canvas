@@ -36,10 +36,10 @@ func TestResolveLocale(t *testing.T) {
 
 func TestT(t *testing.T) {
 	// en-US.json 里固定带一条测试用的 key，见 locales/en-US.json 的 "test.greeting"
-	if got := T(EnUS, "test.greeting", "你好，{{name}}", map[string]any{"name": "Kule"}); got != "Hello, Kule" {
+	if got := T(EnUS, "test.greeting", "你好，{{name}}", map[string]any{"name": "Magic.AI"}); got != "Hello, Magic.AI" {
 		t.Fatalf("英文翻译不对：%q", got)
 	}
-	if got := T(ZhCN, "test.greeting", "你好，{{name}}", map[string]any{"name": "连镜"}); got != "你好，连镜" {
+	if got := T(ZhCN, "test.greeting", "你好，{{name}}", map[string]any{"name": "Magic.AI"}); got != "你好，Magic.AI" {
 		t.Fatalf("中文应直接用源文案：%q", got)
 	}
 	// 英文缺 key：退回中文源文案，不返回 key 本身

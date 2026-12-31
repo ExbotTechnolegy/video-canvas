@@ -4,7 +4,7 @@ import { Logo } from "@/components/brand/logo";
 import { FocusLoader } from "@/components/focus-loader";
 
 /**
- * 进入画布前的加载层：连镜 Logo 做「开镜 · 对焦 · 光铺开」（docs/design/品牌Logo），
+ * 进入画布前的加载层：Magic.AI Logo 做「开镜 · 对焦 · 光铺开」（docs/design/品牌Logo），
  * 产品名照旧聚焦显影；画布数据到了（ready）后退场。停留时长在 FocusLoader 里，和进后台共用。
  */
 export function CanvasLoader({

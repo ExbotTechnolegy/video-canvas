@@ -400,7 +400,7 @@
   "errors.task.fixedBudget": "Automated tasks use the fixed budget of the credential",
   "errors.task.requestConflict": "This generation request ID has been used for different content",
   "errors.task.testConfig": "Missing test-run configuration",
-  "errors.task.runMismatch": "The task ID does not belong to this Kule Agent run",
+  "errors.task.runMismatch": "The task ID does not belong to this Magic.AI Agent run",
   "errors.task.collabEntry": "Submit tasks on a collaborative canvas using the collaborative generation entry point",
   "errors.task.filingAsset": "Filing reference images must use valid asset IDs",
   "errors.task.filingReference": "Images to be filed must be reference images used in this generation",

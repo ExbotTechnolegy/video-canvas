@@ -58,7 +58,7 @@ export function AgentEmpty({
 }: {
   onStarter: (text: string) => void;
   copy?: AgentEmptyCopy;
-  /** 使用连镜标识及统一的欢迎区布局。 */
+  /** 使用Magic.AI标识及统一的欢迎区布局。 */
   branded?: boolean;
 }) {
   return (

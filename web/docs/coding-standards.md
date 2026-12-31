@@ -119,6 +119,6 @@
 - 不要用 `useState` 或 `useMemo` 缓存翻译后的文案。要缓存就缓存原始值（比如小时数），每次渲染时再翻译。
 - 不要拿界面文案做逻辑判断，比如 `hint.startsWith("余额")`，换了语言就会失效。改成判断数据本身。
 - 日期、相对时间、数字、时长一律用 `src/i18n/format.ts`，不要手拼“分钟前”“10月9日”。
-- 品牌名写成 `t("common:brand.name")`（中文是连镜，英文是 Kule），不要写死。
+- 品牌名写成 `t("common:brand.name")`（中文是Magic.AI，英文是 Magic.AI），不要写死。
 - `i18n-migrated.json` 列出的文件不能写死中文文案，`bun run i18n:check` 会检查（CI 也会跑）。注释和 `console.*` 不算。确实需要保留的行，加 `// i18n-ignore: 原因`。迁移完一个模块，就把它加进这份清单。
 - 测试运行前会把 i18n 初始化成中文（`bunfig.toml` 预加载 `src/tests/setup/i18n.ts`），组件测试照常按中文断言。要测英文时，在用例里调 `i18n.changeLanguage("en-US")`，结束后切回中文。

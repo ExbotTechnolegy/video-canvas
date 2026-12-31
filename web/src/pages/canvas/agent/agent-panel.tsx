@@ -105,7 +105,7 @@ export function AgentPanel({
    * embedded 填满父容器的一栏（短剧工作台右栏），不能拖动、不能停靠，没有进出场动画
    */
   variant?: "floating" | "embedded";
-  /** 在标题栏和欢迎区显示连镜品牌。 */
+  /** 在标题栏和欢迎区显示Magic.AI品牌。 */
   branded?: boolean;
   /** 无障碍名称 */
   label?: string;

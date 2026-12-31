@@ -31,14 +31,14 @@ afterAll(async () => {
 test("启动时按浏览器语言选英文，且加载了对应的翻译", () => {
   expect(i18n.language).toBe("en-US");
   expect(getCurrentLocale()).toBe("en-US");
-  expect(i18n.t("common:brand.name")).toBe("Kule");
+  expect(i18n.t("common:brand.name")).toBe("Magic.AI");
 });
 
 describe("switchLocale：用户手动切换", () => {
   test("立即生效、记到本地，已登录时同步到账号", async () => {
     const save = mock(async () => {});
     await switchLocale("zh-CN", { loggedIn: () => true, saveToAccount: save });
-    expect(i18n.t("common:brand.name")).toBe("连镜");
+    expect(i18n.t("common:brand.name")).toBe("Magic.AI");
     expect(getCurrentLocale()).toBe("zh-CN");
     expect(store.get(LOCALE_STORAGE_KEY)).toBe("zh-CN");
     expect(save).toHaveBeenCalledWith("zh-CN");

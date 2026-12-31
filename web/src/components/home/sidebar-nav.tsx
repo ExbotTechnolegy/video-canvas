@@ -30,7 +30,7 @@ export function NavActiveHighlight({ layoutId }: { layoutId: string }) {
 }
 
 /**
- * 侧栏顶部的「Logo + 连镜」链接，首页侧栏和后台侧栏共用；侧栏收起后只剩 Logo
+ * 侧栏顶部的「Logo + Magic.AI」链接，首页侧栏和后台侧栏共用；侧栏收起后只剩 Logo
  * @param to 点击跳转的地址
  */
 export function SidebarBrand({ to }: { to: string }) {

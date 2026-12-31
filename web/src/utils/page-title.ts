@@ -5,10 +5,10 @@ import { findNav } from "@/pages/admin/admin-nav";
 /**
  * 拼浏览器标签页标题：各段用「 - 」连接，末尾固定是应用名，空段忽略
  * @param parts 从具体到概括的各段，如 ["模型渠道", "后台管理"]
- * @returns 如「模型渠道 - 后台管理 - 连镜」
+ * @returns 如「模型渠道 - 后台管理 - Magic.AI」
  */
 export function formatPageTitle(...parts: (string | null | undefined)[]): string {
-  // 应用名（连镜 / Kule）固定在末尾
+  // 应用名（Magic.AI / Magic.AI）固定在末尾
   return [...parts.map((part) => part?.trim()), i18n.t("common:brand.name")]
     .filter(Boolean)
     .join(" - ");
